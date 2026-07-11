@@ -1,0 +1,18 @@
+[project]
+name = "biased-ai"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.139.0",
+    "google-generativeai>=0.8.6",
+    "groq>=1.5.0",
+    "httpx>=0.28.1",
+    "langchain>=1.3.13",
+    "langchain-google-genai>=4.2.7",
+    "langgraph>=1.2.9",
+    "neo4j>=6.2.0",
+    "python-dotenv>=1.2.2",
+    "uvicorn>=0.51.0",
+]

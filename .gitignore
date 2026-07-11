@@ -21,10 +21,14 @@ ENV/
 # Chroma data
 chroma/
 *.chroma/
+chroma_store/
 
 # Neo4j data
 neo4j/
 data/
+
+# Extraction output
+extraction/extracted/*.json
 
 # Node
 node_modules/

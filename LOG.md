@@ -1,0 +1,86 @@
+# LOG.md
+
+> A running log of every meaningful action taken on this project, organized by stage.
+>
+> How to use this file:
+> - Append one line per entry under the relevant stage's H2 heading, in chronological order
+> - Never edit or delete a past entry — if something changes, add a new entry noting the change
+> - Entry format: `[date placeholder] | action | outcome | notes`
+> - When an entry reflects an architectural decision, reference the ADR number from CLAUDE.md in the notes column
+
+---
+
+## Stage 0 — Project foundation
+
+[11 July 2025] | created CLAUDE.md | complete | initial project spec locked
+[11 July 2025] | created STACK.md | complete | dependency list pre-filled, versions TBD
+[11 July 2025] | created LOG.md | complete | log initialized
+[11 July 2026] | initialised git branches | complete | main already existed; created dev branch from main and switched to it
+[11 July 2026] | installed uv | complete | uv was not present on the machine; installed via `pip install uv` since it is required by CLAUDE.md's toolchain
+[11 July 2026] | created pyproject.toml | complete | via `uv init` + `uv add`; Python 3.11+, all 10 required deps plus groq (needed for hello_groq.py per task note)
+[11 July 2026] | created .gitignore entries | complete | .gitignore already existed from earlier setup; added missing chroma_store/ and extraction/extracted/*.json entries rather than overwriting
+[11 July 2026] | created .env.example | complete | placeholders match CLAUDE.md env var block exactly
+[11 July 2026] | created hello_gemini.py | complete | verified working end-to-end; see blocker note below re: model name
+[11 July 2026] | created hello_groq.py | complete | verified working end-to-end with llama-3.1-8b-instant
+[11 July 2026] | created eval/test_stage_0.py | complete | 6/6 automated tests passed
+[11 July 2026] | created remaining folder structure | complete | added .gitkeep to corpus/{lu,gascoigne,hashmi,zavadskiy,fishkin,kahl}, extraction/prompts/, ui/src/components/; corpus/graham, corpus/levels, ui/, extraction/extracted/ already existed from earlier session
+[11 July 2026] | updated STACK.md | complete | filled Python version, package versions, stage-introduced=0, Gemini/Groq status set to configured
+
+---
+
+## Stage 1 — Corpus collection
+
+---
+
+## Stage 2 — Extraction pipeline
+
+---
+
+## Stage 3 — Data layer (ChromaDB + Neo4j)
+
+---
+
+## Stage 4 — Triple retrieval node
+
+---
+
+## Stage 5 — Transferability scoring node
+
+---
+
+## Stage 6 — Perspective Engine + full pipeline assembly
+
+---
+
+## Stage 7 — FastAPI backend
+
+---
+
+## Stage 8 — React frontend
+
+---
+
+## Stage 9 — Evaluation and faithfulness audit
+
+---
+
+## Stage 10 — Production deployment
+
+---
+
+## Architectural decisions log
+
+All ADR entries live in CLAUDE.md. Copy the ADR line here when it is added so this log is also a quick reference.
+
+ADR-1 | project start | Vertical slice development over layer-by-layer | Keeps each stage testable and demonstrable end-to-end | Layer-by-layer rejected because retrieval layer alone is not testable without generation
+ADR-2 | project start | ChromaDB for vectors, Neo4j for graph, not one DB for both | Separation of concerns — each DB does what it is best at | Rejected: pgvector (no graph), Weaviate (paid at scale), single Neo4j (weaker vector search)
+ADR-3 | project start | Decision tuples as atomic retrieval unit, not text chunks | Retrieves comparable decisions, not topically similar sentences | Rejected: naive chunking (loses decision structure), full document retrieval (too noisy)
+ADR-4 | project start | Vercel for frontend locked, backend Railway vs Render deferred | Vercel is best React host; backend decision requires cost/config comparison at deploy time | Rejected: single host for both (complicates Python runtime on Vercel)
+ADR-5 | project start | No fine-tuning or RL in v1 | Token budget, time, and overfitting risk on small corpus | Revisit if corpus expands beyond 500 tuples
+
+---
+
+## Blockers and open questions
+
+[11 July 2025] | example: is Neo4j Desktop required for local dev, or can we use a Docker container instead? | open | —
+[11 July 2026] | CLAUDE.md specifies gemini-1.5-flash but Google has fully retired that model (404 Not Found). Need an ADR entry updating the model choice before Stage 2+ extraction code is written against it. | open | Currently using gemini-2.5-flash as a stand-in in hello_gemini.py and eval/test_stage_0.py only
