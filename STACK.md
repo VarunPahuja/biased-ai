@@ -23,7 +23,7 @@
 | langchain | 1.3.13 | LLM orchestration utilities | 0 |
 | langchain-google-genai | 4.2.7 | Gemini integration for LangChain/LangGraph | 0 |
 | chromadb | 1.5.9 | Vector storage and similarity search | 0 |
-| google-generativeai | 0.8.6 | Gemini Flash + text-embedding-004 client | 0 |
+| google-genai | 2.11.0 | Gemini Flash + text-embedding-004 client (google-generativeai is deprecated) | 0 |
 | neo4j | 6.2.0 | Graph DB client | 0 |
 | fastapi | 0.139.0 | Backend API layer | 0 |
 | uvicorn | 0.51.0 | ASGI server for FastAPI | 0 |

@@ -10,7 +10,7 @@ that depends on it.
 import os
 
 from dotenv import load_dotenv
-import google.generativeai as genai
+from google import genai
 
 load_dotenv()
 
@@ -30,11 +30,10 @@ def main() -> None:
             "then run this script again."
         )
 
-    genai.configure(api_key=api_key)
+    client = genai.Client(api_key=api_key)
 
     try:
-        model = genai.GenerativeModel(MODEL_NAME)
-        response = model.generate_content(PROMPT)
+        response = client.models.generate_content(model=MODEL_NAME, contents=PROMPT)
         text = (response.text or "").strip()
     except Exception as exc:
         raise RuntimeError(

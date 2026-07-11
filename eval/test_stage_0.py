@@ -45,13 +45,15 @@ def test_gemini_call() -> None:
         record("Test 3: Gemini Flash returns a non-empty response", False, "no GOOGLE_API_KEY to test with")
         return
     try:
-        import google.generativeai as genai
+        from google import genai
 
-        genai.configure(api_key=api_key)
         # gemini-1.5-flash (per CLAUDE.md) has been retired by Google; using
         # gemini-2.5-flash until CLAUDE.md is updated.
-        model = genai.GenerativeModel("gemini-2.5-flash")
-        response = model.generate_content("Respond with exactly one sentence confirming you are working.")
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents="Respond with exactly one sentence confirming you are working.",
+        )
         text = (response.text or "").strip()
         record("Test 3: Gemini Flash returns a non-empty response", bool(text), "Gemini returned an empty response")
     except Exception as exc:

@@ -25,6 +25,8 @@
 [11 July 2026] | created eval/test_stage_0.py | complete | 6/6 automated tests passed
 [11 July 2026] | created remaining folder structure | complete | added .gitkeep to corpus/{lu,gascoigne,hashmi,zavadskiy,fishkin,kahl}, extraction/prompts/, ui/src/components/; corpus/graham, corpus/levels, ui/, extraction/extracted/ already existed from earlier session
 [11 July 2026] | updated STACK.md | complete | filled Python version, package versions, stage-introduced=0, Gemini/Groq status set to configured
+[11 July 2026] | migrated google-generativeai to google-genai | complete | swapped dependency in pyproject.toml via uv remove/uv add, updated hello_gemini.py and eval/test_stage_0.py to use google.genai Client pattern, ran uv sync, re-verified hello_gemini.py and 6/6 test_stage_0.py tests pass with no deprecation warnings
+[11 July 2026] | removed stray venv/ folder | complete | leftover pip-based venv from before uv was adopted; confirmed untracked and gitignored before deleting; confirmed uv run works correctly with only .venv present
 
 ---
 
