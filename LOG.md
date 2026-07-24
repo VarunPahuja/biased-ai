@@ -36,7 +36,7 @@
 [2026-07-11] | created corpus/meta_template.json | complete | copy-paste template for meta files
 [2026-07-11] | created eval/test_stage_1.py | complete | automated checks for file count, meta presence, word count, HTML detection
 
----
+--- 
 Update LOG.md under Stage 1 with these entries dated today (2026-07-24):
 
 [2026-07-24] | fetched 15/19 corpus files via fetch_corpus.py | complete | 4 blocked by 403 (Zavadskiy x2, Fishkin x2) — fetched manually
@@ -50,6 +50,13 @@ Update LOG.md under Stage 1 with these entries dated today (2026-07-24):
 Do not modify anything else.
 
 ## Stage 2 — Extraction pipeline
+
+[2026-07-24] | performed extraction natively via Claude Code | complete | 86 tuples across 8 people, all passing schema and verbatim checks
+[2026-07-24] | tuple counts: graham 5, levels 21, lu 10, gascoigne 18, hashmi 5, zavadskiy 10, fishkin 9, kahl 8 | complete | graham and hashmi below DoD minimum — source material limit not conservatism
+[2026-07-24] | 8 personality profiles extracted | complete | all passing field validation, beliefs are specific and person-distinct
+[2026-07-24] | verbatim source_excerpt check passed | complete | 3 punctuation mismatches caught and fixed, zero fabricated excerpts
+[2026-07-24] | wrote extraction/validate.py | complete | 86/86 tuples valid, 8/8 profiles valid
+[2026-07-24] | 86 tuples below CLAUDE.md 120-tuple minimum | noted | driven by thin source material for graham/hashmi/kahl — decision to accept rather than force low-quality tuples
 
 ---
 

@@ -1,0 +1,35 @@
+You are extracting structured decision records from first-person source material for a retrieval system in the domain of {domain}.
+
+Person: {person_name} (person_id: {person_id})
+Source URL: {source_url}
+
+Read the following text carefully. Find every moment where this person faced a real decision — a point where they had to choose between options, under some real constraint or uncertainty, and something followed from that choice.
+
+TEXT:
+{text}
+
+For each decision you find, extract a structured JSON object with exactly these fields. No field may be omitted or left null:
+
+- tuple_id: a generated uuid4 string
+- person_id: "{person_id}"
+- domain: "{domain}"
+- decision_type: one of "funding" | "cofounder" | "pivot" | "quit" | "hiring" | "product" | "operations" | "strategy"
+- situation: what was happening when the decision had to be made
+- options_considered: a list of strings — the choices that were actually available
+- decision_made: what they actually chose
+- reasoning: why they chose it, in their own words or closely paraphrased from the text
+- outcome: what happened as a result
+- hindsight: what they say looking back, if stated in the text; if not stated explicitly, write "not stated"
+- confidence_in_hindsight: "high" | "medium" | "low" — how clearly they express retrospective certainty
+- stage: "idea" | "pre-revenue" | "early" | "growth" — stage of the venture at the time of the decision
+- stakes: "low" | "medium" | "high" | "existential" — how much was at risk
+- geography: country or region if stated in the text, otherwise "not stated"
+- source_url: "{source_url}"
+- source_excerpt: a direct quote from the text (under 50 words) that most clearly captures the decision moment
+
+Rules:
+- Return ONLY a valid JSON array of these objects.
+- Return NO other text, no markdown, no explanation, no preamble, no code fences.
+- If fewer than 3 decisions are found, read the text again more carefully before giving up — most source pieces contain more than one decision.
+- Never invent a decision that is not present in the text.
+- Never hallucinate a source_excerpt — every source_excerpt must appear verbatim in the TEXT provided above. If you cannot find a perfect verbatim excerpt, use the closest direct quote available — do NOT paraphrase or construct a synthetic quote. A short imperfect real quote is always better than a fabricated one.
