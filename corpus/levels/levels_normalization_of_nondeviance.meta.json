@@ -5,6 +5,9 @@
   "date_published": "2020",
   "content_type": "blog_post",
   "word_count": 2138,
-  "decision_types_present": ["funding", "hiring", "solo_founder"],
+  "decision_types_present": [
+    "resource",
+    "people"
+  ],
   "notes": "Levels explains his deliberate decision not to raise VC and his choice to operate solo. First-person with clear rationale and outcomes."
 }

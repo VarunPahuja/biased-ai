@@ -5,6 +5,9 @@
   "date_published": "2019",
   "content_type": "blog_post",
   "word_count": 1385,
-  "decision_types_present": ["burnout", "leadership", "sabbatical", "cofounder"],
+  "decision_types_present": [
+    "execution",
+    "people"
+  ],
   "notes": "Narrative of burnout lead-up, cofounder and CTO departures, decision to speak individually with 80+ team members, and decision to take a 6-week break. Includes journal entries."
 }

@@ -68,6 +68,8 @@
 [2026-07-24] | added four universal transferability dimensions to CLAUDE.md for Stage 5 | complete | ADR-9
 [2026-07-24] | updated tuple_extraction.txt prompt with new schema and real-decision definition | complete | domain-agnostic prompt now works for any expert corpus
 [2026-07-24] | documented ADR-6 through ADR-10 in CLAUDE.md | complete |
+[2026-07-24] | updated extraction/validate.py for new schema | complete | now checks decision_category and decision_context instead of decision_type
+[2026-07-24] | updated decision_types_present in all corpus .meta.json files | complete | migrated to universal taxonomy matching tuple schema
 
 ---
 

@@ -5,6 +5,10 @@
   "date_published": "2022-09-16",
   "content_type": "blog_post",
   "word_count": 2443,
-  "decision_types_present": ["shutdown", "hiring", "cofounder", "pivot"],
+  "decision_types_present": [
+    "exit",
+    "people",
+    "strategy"
+  ],
   "notes": "Post-mortem of CSCult at Medi-Caps University. Covers breaking away from a college club, hiring friends mistake, cofounder Ritik leaving, repeated pivots, and the shutdown decision. Non-US perspective."
 }

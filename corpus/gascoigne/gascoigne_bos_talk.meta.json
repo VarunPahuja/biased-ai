@@ -5,6 +5,9 @@
   "date_published": "2025",
   "content_type": "interview",
   "word_count": 4213,
-  "decision_types_present": ["cofounder", "strategy", "layoffs", "hiring"],
+  "decision_types_present": [
+    "people",
+    "strategy"
+  ],
   "notes": "Business of Software talk. Covers cofounder Leo selling shares, ICP focus decision, four-day work week adoption, product consolidation. ARR dropped 20% over 4 years then recovered to $22.7M."
 }

@@ -5,6 +5,10 @@
   "date_published": "2006-10",
   "content_type": "essay",
   "word_count": 5667,
-  "decision_types_present": ["cofounder", "hiring", "fundraising", "location", "pivot"],
+  "decision_types_present": [
+    "people",
+    "resource",
+    "strategy"
+  ],
   "notes": "Distills patterns from YC companies about decisions that kill startups. Draws on his own investing decisions."
 }

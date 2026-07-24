@@ -5,6 +5,11 @@
   "date_published": "2020",
   "content_type": "blog_post",
   "word_count": 553,
-  "decision_types_present": ["founding", "niche", "exit", "cofounder", "hiring"],
+  "decision_types_present": [
+    "execution",
+    "strategy",
+    "exit",
+    "people"
+  ],
   "notes": "Story of building FeedbackPanda with Danielle Simpson. Niched to online ESL teachers, never hired or raised, built to run without them, sold to SureSwift Capital for life-changing amount."
 }

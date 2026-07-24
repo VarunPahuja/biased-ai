@@ -5,6 +5,10 @@
   "date_published": "2022-04-28",
   "content_type": "blog_post",
   "word_count": 3118,
-  "decision_types_present": ["shutdown", "pivot", "cofounder"],
+  "decision_types_present": [
+    "exit",
+    "strategy",
+    "people"
+  ],
   "notes": "Post-mortem of GrowthClub, co-founded with Dima Syrotkin in Helsinki. Reached $600 MRR via ProductHunt then stalled due to pivot indecision. Moved to EdTech after shutdown."
 }

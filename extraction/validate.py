@@ -20,7 +20,8 @@ REQUIRED_TUPLE_FIELDS = [
     "tuple_id",
     "person_id",
     "domain",
-    "decision_type",
+    "decision_category",
+    "decision_context",
     "situation",
     "options_considered",
     "decision_made",
@@ -35,15 +36,12 @@ REQUIRED_TUPLE_FIELDS = [
     "source_excerpt",
 ]
 
-VALID_DECISION_TYPES = {
-    "funding",
-    "cofounder",
-    "pivot",
-    "quit",
-    "hiring",
-    "product",
-    "operations",
+VALID_DECISION_CATEGORIES = {
+    "resource",
+    "people",
     "strategy",
+    "execution",
+    "exit",
 }
 VALID_CONFIDENCE_IN_HINDSIGHT = {"high", "medium", "low"}
 VALID_STAGE = {"idea", "pre-revenue", "early", "growth"}
@@ -120,11 +118,18 @@ def validate_tuple(t: dict, index: int) -> None:
         ):
             ok = False
 
-    if "decision_type" in t:
+    if "decision_category" in t:
         if not record(
-            f"tuple {label}: decision_type is a valid enum value",
-            t["decision_type"] in VALID_DECISION_TYPES,
-            f"got {t['decision_type']!r}",
+            f"tuple {label}: decision_category is a valid enum value",
+            t["decision_category"] in VALID_DECISION_CATEGORIES,
+            f"got {t['decision_category']!r}",
+        ):
+            ok = False
+
+    if "decision_context" in t:
+        if not record(
+            f"tuple {label}: decision_context is non-empty",
+            not is_empty(t["decision_context"]),
         ):
             ok = False
 

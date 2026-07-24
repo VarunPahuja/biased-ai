@@ -5,6 +5,11 @@
   "date_published": "2009-02",
   "content_type": "essay",
   "word_count": 1352,
-  "decision_types_present": ["cofounder", "launch", "pivot", "spending"],
+  "decision_types_present": [
+    "people",
+    "execution",
+    "strategy",
+    "resource"
+  ],
   "notes": "13 most important decisions and principles for founders. More prescriptive than narrative but decision-focused."
 }

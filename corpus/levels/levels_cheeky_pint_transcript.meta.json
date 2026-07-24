@@ -5,6 +5,10 @@
   "date_published": "2025",
   "content_type": "interview",
   "word_count": 5190,
-  "decision_types_present": ["funding", "solo_founder", "product"],
+  "decision_types_present": [
+    "resource",
+    "people",
+    "execution"
+  ],
   "notes": "Long interview transcript. Levels explains why he has never raised for any project. Strong anti-VC, pro-indie stance throughout."
 }

@@ -5,6 +5,9 @@
   "date_published": "2016",
   "content_type": "blog_post",
   "word_count": 3494,
-  "decision_types_present": ["layoffs", "financial", "cofounder", "fundraising"],
+  "decision_types_present": [
+    "people",
+    "resource"
+  ],
   "notes": "Candid account of laying off 10 of Buffer's 94 employees. Details 5-hour daily meetings, 40% salary cuts, and the deliberate choice to operate on cash flow rather than raise VC."
 }
