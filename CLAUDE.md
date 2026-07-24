@@ -25,7 +25,8 @@ The atomic unit of the system. Not a text chunk — a structured bundle extracte
   "tuple_id": "uuid",
   "person_id": "paul_graham",
   "domain": "founders",
-  "decision_type": "funding | cofounder | pivot | quit | hiring",
+  "decision_category": "resource | people | strategy | execution | exit",
+  "decision_context": "string — short domain-specific description (e.g. \"decided to raise VC funding\", \"decided to go solo\")",
   "situation": "string",
   "options_considered": ["string"],
   "decision_made": "string",
@@ -59,6 +60,31 @@ Per-person belief system extracted from their writing. Gives the system its opin
 }
 ```
 
+**Graph schema**
+The Neo4j belief and experience graph, scoped so multiple domains can share one database without one domain's beliefs or experiences contaminating another's retrieval.
+
+Nodes:
+```
+Domain     — a retrieval domain (e.g. "founder decisions")
+Person     — a real person in the corpus
+Experience — one situation → choice → outcome → hindsight arc (extracted from a Decision tuple)
+Outcome    — the result of an experience
+Belief     — a person's documented belief
+```
+
+Edges:
+```
+(Domain)-[:CONTAINS]->(Experience)
+(Domain)-[:FEATURES]->(Person)
+(Person)-[:HAD]->(Experience)
+(Experience)-[:RESULTED_IN]->(Outcome)
+(Person)-[:HOLDS]->(Belief)
+(Belief)-[:CONTRADICTS {weight: float, domain: string}]->(Belief)
+(Experience)-[:RESEMBLES]->(Experience)
+```
+
+`CONTRADICTS` carries two properties: `weight` (float, 0.0–1.0, strength of the contradiction) and `domain` (string, which domain the contradiction belongs to). This keeps forced-disagreement retrieval domain-scoped once a second domain is added.
+
 **Triple retrieval**
 Three retrieval strategies run in parallel on every query:
 1. Situation similarity — vector search on tuples for similar situations
@@ -67,6 +93,8 @@ Three retrieval strategies run in parallel on every query:
 
 **Transferability score**
 Per retrieved tuple: how well does this case actually map to the user's situation? Outputs a similarity percentage plus named differences (stage, stakes, geography, risk profile). This is the differentiator — the system does not pretend every retrieved case applies equally.
+
+In addition to stage, stakes, and geography, four universal dimensions are scored by the transferability node in Stage 5 (not extracted from the corpus): `time_pressure`, `information_quality`, `reversibility`, `authority_level`. See Stage 5 for full definitions and enum values.
 
 **Perspective Engine**
 Final generation layer. Produces N named, distinct, opinionated responses — each grounded in a real person and real tuple, each with a transferability caveat. Never produces one blended answer.
@@ -165,7 +193,7 @@ biased-ai/
 ```
 User input
     ↓
-context_extraction       — extract situation, decision_type, stage, stakes, constraints
+context_extraction       — extract situation, decision_category, stage, stakes, constraints
     ↓
 triple_retrieval         — parallel: situation similarity + belief similarity + forced disagreement
     ↓
@@ -302,7 +330,7 @@ Say: "Standard RAG retrieves topically similar text. I retrieve comparable decis
 **Never:** used for graph relationships or belief contradictions — that is Neo4j's job
 
 ### Neo4j Desktop / AuraDB
-- Graph layer only: Person → Decision → Outcome → Belief nodes
+- Graph layer only: Domain → Person → Experience → Outcome → Belief nodes
 - CONTRADICTS edges between conflicting beliefs power forced disagreement retrieval
 - AuraDB free tier for production (no credit card required)
 
@@ -417,6 +445,11 @@ ADR-2 | project start | ChromaDB for vectors, Neo4j for graph, not one DB for bo
 ADR-3 | project start | Decision tuples as atomic retrieval unit, not text chunks | Retrieves comparable decisions, not topically similar sentences | Rejected: naive chunking (loses decision structure), full document retrieval (too noisy)
 ADR-4 | project start | Vercel for frontend locked, backend Railway vs Render deferred | Vercel is best React host; backend decision requires cost/config comparison at deploy time | Rejected: single host for both (complicates Python runtime on Vercel)
 ADR-5 | project start | No fine-tuning or RL in v1 | Token budget, time, and overfitting risk on small corpus | Revisit if corpus expands beyond 500 tuples
+ADR-6 | 2026-07-24 | Replaced decision_type with decision_category + decision_context | decision_type enum was founder-specific and would not generalize to other domains; universal archetypes (resource/people/strategy/execution/exit) apply across all domains while decision_context carries domain-specific detail | Rejected: keeping decision_type and adding domain-specific enums per domain (would require schema branching and incompatible tuple formats)
+ADR-7 | 2026-07-24 | Added Domain node to Neo4j graph | Without domain scoping, beliefs and experiences from multiple domains contaminate retrieval; Domain node enables multi-domain queries without separate databases | Rejected: separate Neo4j database per domain (operationally expensive, no cross-domain querying possible)
+ADR-8 | 2026-07-24 | Renamed Decision node to Experience, MADE to HAD, LED_TO to RESULTED_IN, SIMILAR_TO to RESEMBLES | Experience is domain-neutral and represents the full situation→choice→outcome arc; Decision implies only the moment of choice | Rejected: keeping Decision (locks terminology to choice-moment framing, misleading for domains where the interesting part is the outcome)
+ADR-9 | 2026-07-24 | Added four universal transferability dimensions: time_pressure, information_quality, reversibility, authority_level | These dimensions apply across all domains and significantly affect whether a retrieved experience transfers to the user's situation | Will be implemented in Stage 5; not extracted from corpus, scored by the transferability node at query time
+ADR-10 | 2026-07-24 | Extraction performed natively by Claude Code rather than via LLM API calls | Claude-class extraction quality significantly higher than Gemini Flash for nuanced reasoning and hindsight fields; extraction is one-time offline cost; scripts retained for documentation and future re-extraction if corpus expands | Rejected: Gemini Flash API extraction (lower quality on subtle fields), manual extraction (not scalable)
 
 ---
 
@@ -587,7 +620,7 @@ extraction/extracted/profiles.json
 
 **Deliverables:**
 - db/chroma_store.py — embed tuples using Gemini text-embedding-004, store with metadata, expose similarity_search(query, n, filters) function
-- db/neo4j_store.py — build Person, Decision, Belief nodes; build CONTRADICTS edges between opposing beliefs; expose belief_search(person_id) and contradiction_search(belief) functions
+- db/neo4j_store.py — build Domain, Person, Experience, Belief nodes; build CONTRADICTS edges between opposing beliefs (scoped per domain); expose belief_search(person_id) and contradiction_search(belief) functions
 - db/seed.py — orchestrates both: reads extracted JSON, calls both stores, reports counts
 - db/constants.py — collection names, node labels, relationship types
 
@@ -603,7 +636,7 @@ db/constants.py
 
 **Manual verification checklist:**
 - [ ] Run seed.py — confirms N tuples inserted into ChromaDB, N nodes and M edges created in Neo4j
-- [ ] Open Neo4j Browser — visually confirm Person → MADE → Decision → LED_TO → Outcome graph exists
+- [ ] Open Neo4j Browser — visually confirm Domain → Person → HAD → Experience → RESULTED_IN → Outcome graph exists
 - [ ] Open Neo4j Browser — visually confirm at least 3 CONTRADICTS edges between beliefs (e.g. Graham's "raise VC" contradicts Levels' "never raise VC")
 - [ ] Run a manual ChromaDB query for "should I raise funding" — confirm it returns tuples from multiple people, not all from one person
 - [ ] Confirm metadata filters work — query ChromaDB filtered to person_id="paul_graham" returns only Graham tuples
@@ -615,7 +648,7 @@ db/constants.py
 **Common mistakes:**
 - Building CONTRADICTS edges based on topic alone ("both mention funding") instead of actual opposing stances ("one says raise, one says never raise")
 - Embedding the raw tuple JSON string instead of a human-readable sentence constructed from the tuple fields — the embedding must represent meaning, not JSON syntax
-- Forgetting to store person_id, stage, stakes, and decision_type as ChromaDB metadata — these are required for filtered retrieval in Stage 4
+- Forgetting to store person_id, stage, stakes, and decision_category as ChromaDB metadata — these are required for filtered retrieval in Stage 4
 
 **Never during this stage:**
 - Write any LangGraph node code
@@ -675,7 +708,7 @@ graph/nodes/triple_retrieval.py
 **Why this stage exists:** This is the primary differentiator from standard RAG. It must be built and verified before generation so that the Perspective Engine receives pre-scored candidates, not raw tuples.
 
 **Deliverables:**
-- graph/nodes/context_extraction.py — extracts structured context (situation, decision_type, stage, stakes, geography, constraints) from user input using Gemini
+- graph/nodes/context_extraction.py — extracts structured context (situation, decision_category, stage, stakes, geography, constraints) from user input using Gemini
 - graph/nodes/transferability.py — scores each candidate tuple against extracted context, outputs transferability object per tuple
 - graph/nodes/rerank_compress.py — sorts by transferability score, takes top 5-6, compresses each to ~100 token summary
 
@@ -688,10 +721,20 @@ Transferability object schema:
     "User has family obligations, source person did not",
     "Different funding environment (India vs US)"
   ],
+  "time_pressure": "immediate | days | weeks | open-ended",
+  "information_quality": "data-driven | mixed | gut-feeling",
+  "reversibility": "reversible | costly-to-reverse | irreversible",
+  "authority_level": "sole | consensus | approval-required",
   "recommendation": "apply_with_caution | apply_directly | low_relevance",
   "compressed_summary": "string ~100 tokens"
 }
 ```
+
+Universal transferability dimensions (scored by the transferability node at query time, based on the `situation` and `reasoning` fields of each retrieved tuple — not extracted from the corpus during Stage 2):
+- `time_pressure`: `immediate | days | weeks | open-ended` — was this decision made under urgency or with time to deliberate?
+- `information_quality`: `data-driven | mixed | gut-feeling` — did they have good data or were they deciding under genuine uncertainty?
+- `reversibility`: `reversible | costly-to-reverse | irreversible` — how hard was it to undo this decision after making it?
+- `authority_level`: `sole | consensus | approval-required` — were they the sole decision maker or did they need consensus or approval from others?
 
 **Files expected:**
 ```
@@ -707,7 +750,7 @@ graph/nodes/rerank_compress.py
 - [ ] Give a query from someone with a cofounder — confirm solo-founder tuples are flagged with a differences entry
 - [ ] Confirm top 5 selected tuples include at least one "apply_with_caution" and at least one "apply_directly"
 - [ ] Confirm compressed_summary for each tuple is under 120 tokens (count manually for 3 tuples)
-- [ ] Confirm context_extraction correctly identifies decision_type from a vague user query
+- [ ] Confirm context_extraction correctly identifies decision_category from a vague user query
 
 **Automated test:** eval/test_stage_5.py — 3 queries with known expected differences, asserts differences array is non-empty, asserts similarity_score is between 0 and 1, asserts compressed_summary is under 150 tokens, asserts recommendation is one of the valid enum values
 

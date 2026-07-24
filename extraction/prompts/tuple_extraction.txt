@@ -13,7 +13,8 @@ For each decision you find, extract a structured JSON object with exactly these 
 - tuple_id: a generated uuid4 string
 - person_id: "{person_id}"
 - domain: "{domain}"
-- decision_type: one of "funding" | "cofounder" | "pivot" | "quit" | "hiring" | "product" | "operations" | "strategy"
+- decision_category: one of "resource" | "people" | "strategy" | "execution" | "exit"
+- decision_context: a short, domain-specific description of the decision (e.g. "decided to raise VC funding", "decided to go solo", "decided to shut down")
 - situation: what was happening when the decision had to be made
 - options_considered: a list of strings — the choices that were actually available
 - decision_made: what they actually chose
@@ -26,6 +27,8 @@ For each decision you find, extract a structured JSON object with exactly these 
 - geography: country or region if stated in the text, otherwise "not stated"
 - source_url: "{source_url}"
 - source_excerpt: a direct quote from the text (under 50 words) that most clearly captures the decision moment
+
+A real decision has: (1) genuine uncertainty or constraint at the time it was made, (2) a specific choice made from identifiable alternatives, (3) a consequence that followed from the choice. Generic advice or prescriptions ("always do X") are NOT decisions unless the person describes a specific instance where they faced this choice themselves and something resulted.
 
 Rules:
 - Return ONLY a valid JSON array of these objects.

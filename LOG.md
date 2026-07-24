@@ -36,8 +36,7 @@
 [2026-07-11] | created corpus/meta_template.json | complete | copy-paste template for meta files
 [2026-07-11] | created eval/test_stage_1.py | complete | automated checks for file count, meta presence, word count, HTML detection
 
---- 
-Update LOG.md under Stage 1 with these entries dated today (2026-07-24):
+---
 
 [2026-07-24] | fetched 15/19 corpus files via fetch_corpus.py | complete | 4 blocked by 403 (Zavadskiy x2, Fishkin x2) — fetched manually
 [2026-07-24] | manually fetched 4 blocked URLs | complete | Zavadskiy and Fishkin pieces copy-pasted from browser
@@ -47,7 +46,7 @@ Update LOG.md under Stage 1 with these entries dated today (2026-07-24):
 [2026-07-24] | hashmi accepted as single-source | complete | no second post with decision-narrative density on his Medium; test_stage_1.py updated to require min 1 file for hashmi
 [2026-07-24] | eval/test_stage_1.py passing | complete | 0 required failures, 1 warn (HTML characters in hashmi file — angle brackets in text, not actual tags)
 
-Do not modify anything else.
+---
 
 ## Stage 2 — Extraction pipeline
 
@@ -57,6 +56,18 @@ Do not modify anything else.
 [2026-07-24] | verbatim source_excerpt check passed | complete | 3 punctuation mismatches caught and fixed, zero fabricated excerpts
 [2026-07-24] | wrote extraction/validate.py | complete | 86/86 tuples valid, 8/8 profiles valid
 [2026-07-24] | 86 tuples below CLAUDE.md 120-tuple minimum | noted | driven by thin source material for graham/hashmi/kahl — decision to accept rather than force low-quality tuples
+
+---
+
+## Pre-Stage 3 architectural changes (2026-07-24)
+
+[2026-07-24] | architectural review completed | complete | score 7/10 — one blocking schema issue, three graph schema issues, four transferability dimensions missing
+[2026-07-24] | replaced decision_type with decision_category + decision_context in all 86 tuples | complete | ADR-6
+[2026-07-24] | added Domain node and domain-scoped CONTRADICTS edges to graph schema in CLAUDE.md | complete | ADR-7
+[2026-07-24] | renamed Decision→Experience, MADE→HAD, LED_TO→RESULTED_IN, SIMILAR_TO→RESEMBLES in CLAUDE.md | complete | ADR-8
+[2026-07-24] | added four universal transferability dimensions to CLAUDE.md for Stage 5 | complete | ADR-9
+[2026-07-24] | updated tuple_extraction.txt prompt with new schema and real-decision definition | complete | domain-agnostic prompt now works for any expert corpus
+[2026-07-24] | documented ADR-6 through ADR-10 in CLAUDE.md | complete |
 
 ---
 
@@ -101,6 +112,11 @@ ADR-2 | project start | ChromaDB for vectors, Neo4j for graph, not one DB for bo
 ADR-3 | project start | Decision tuples as atomic retrieval unit, not text chunks | Retrieves comparable decisions, not topically similar sentences | Rejected: naive chunking (loses decision structure), full document retrieval (too noisy)
 ADR-4 | project start | Vercel for frontend locked, backend Railway vs Render deferred | Vercel is best React host; backend decision requires cost/config comparison at deploy time | Rejected: single host for both (complicates Python runtime on Vercel)
 ADR-5 | project start | No fine-tuning or RL in v1 | Token budget, time, and overfitting risk on small corpus | Revisit if corpus expands beyond 500 tuples
+ADR-6 | 2026-07-24 | Replaced decision_type with decision_category + decision_context | decision_type enum was founder-specific and would not generalize to other domains; universal archetypes (resource/people/strategy/execution/exit) apply across all domains while decision_context carries domain-specific detail | Rejected: keeping decision_type and adding domain-specific enums per domain (would require schema branching and incompatible tuple formats)
+ADR-7 | 2026-07-24 | Added Domain node to Neo4j graph | Without domain scoping, beliefs and experiences from multiple domains contaminate retrieval; Domain node enables multi-domain queries without separate databases | Rejected: separate Neo4j database per domain (operationally expensive, no cross-domain querying possible)
+ADR-8 | 2026-07-24 | Renamed Decision node to Experience, MADE to HAD, LED_TO to RESULTED_IN, SIMILAR_TO to RESEMBLES | Experience is domain-neutral and represents the full situation→choice→outcome arc; Decision implies only the moment of choice | Rejected: keeping Decision (locks terminology to choice-moment framing, misleading for domains where the interesting part is the outcome)
+ADR-9 | 2026-07-24 | Added four universal transferability dimensions: time_pressure, information_quality, reversibility, authority_level | These dimensions apply across all domains and significantly affect whether a retrieved experience transfers to the user's situation | Will be implemented in Stage 5; not extracted from corpus, scored by the transferability node at query time
+ADR-10 | 2026-07-24 | Extraction performed natively by Claude Code rather than via LLM API calls | Claude-class extraction quality significantly higher than Gemini Flash for nuanced reasoning and hindsight fields; extraction is one-time offline cost; scripts retained for documentation and future re-extraction if corpus expands | Rejected: Gemini Flash API extraction (lower quality on subtle fields), manual extraction (not scalable)
 
 ---
 
