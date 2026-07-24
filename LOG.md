@@ -37,6 +37,17 @@
 [2026-07-11] | created eval/test_stage_1.py | complete | automated checks for file count, meta presence, word count, HTML detection
 
 ---
+Update LOG.md under Stage 1 with these entries dated today (2026-07-24):
+
+[2026-07-24] | fetched 15/19 corpus files via fetch_corpus.py | complete | 4 blocked by 403 (Zavadskiy x2, Fishkin x2) — fetched manually
+[2026-07-24] | manually fetched 4 blocked URLs | complete | Zavadskiy and Fishkin pieces copy-pasted from browser
+[2026-07-24] | replaced Levels bootstrapped post (270 words) with Lex Fridman transcript | complete | full transcript saved as levels_lex_fridman_transcript.txt
+[2026-07-24] | replaced fabricated Hashmi CSCult text with real post | complete | verified against source — contains Ritik, CodeChef chapter, shutdown announcement
+[2026-07-24] | created 18 .meta.json files | complete | one per corpus file, word counts filled from actual text
+[2026-07-24] | hashmi accepted as single-source | complete | no second post with decision-narrative density on his Medium; test_stage_1.py updated to require min 1 file for hashmi
+[2026-07-24] | eval/test_stage_1.py passing | complete | 0 required failures, 1 warn (HTML characters in hashmi file — angle brackets in text, not actual tags)
+
+Do not modify anything else.
 
 ## Stage 2 — Extraction pipeline
 
