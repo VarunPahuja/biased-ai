@@ -1,0 +1,10 @@
+{
+  "person_id": "yiren_lu",
+  "name": "Yiren Lu",
+  "source_url": "https://yirenlu.com/blog/my-co-founder-and-i-broke-up-heres-a-post-mortem",
+  "date_published": "2021",
+  "content_type": "blog_post",
+  "word_count": 3814,
+  "decision_types_present": ["cofounder", "pivot", "shutdown", "fundraising"],
+  "notes": "Detailed post-mortem of a year searching for a startup idea with cofounder David, the decision to stop working together, and an appendix of ~10 abandoned product ideas including a YC interview with Michael Seibel."
+}

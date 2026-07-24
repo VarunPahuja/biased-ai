@@ -1,0 +1,10 @@
+{
+  "person_id": "arvid_kahl",
+  "name": "Arvid Kahl",
+  "source_url": "https://thebootstrappedfounder.com/scalable-customer-service-for-bootstrappers/",
+  "date_published": "2022-05-05",
+  "content_type": "blog_post",
+  "word_count": 1562,
+  "decision_types_present": ["hiring", "operations"],
+  "notes": "Decision NOT to hire customer support despite 5000+ customers and $55K MRR. Built self-service knowledge base instead. Two people supported 5000 customers. SOPs made acquisition handover nearly hands-off."
+}

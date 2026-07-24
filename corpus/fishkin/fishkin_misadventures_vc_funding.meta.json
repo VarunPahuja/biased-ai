@@ -1,0 +1,10 @@
+{
+  "person_id": "rand_fishkin",
+  "name": "Rand Fishkin",
+  "source_url": "https://sparktoro.com/blog/misadventures-venture-capital-funding/",
+  "date_published": "2016",
+  "content_type": "blog_post",
+  "word_count": 5655,
+  "decision_types_present": ["fundraising", "board", "cofounder"],
+  "notes": "Detailed narrative of the 2011 Moz fundraising process. VC offered $24M, signed term sheet, VC pulled out two weeks later. Includes Dharmesh Shah consultation, specific emails, and board decisions. ~5600 words."
+}

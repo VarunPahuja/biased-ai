@@ -1,0 +1,107 @@
+Surprise! This story won’t be about the top “official” reasons for a startup to fail. It will be about me and how I failed my startup due to… basically hesitation.
+Short story of GrowthClub
+Early traction
+
+June 2020. I started my first company GrowthClub in Helsinki, Finland. Good business coaches are very useful for entrepreneurs but very expensive. We wanted to make business coaching 10x cheaper. The idea was to connect startup founders in 1–1 video calls so that they coach each other and therefore arrive faster at a product-market fit. We were very inspired by this vision as we both strongly believe in life-long learning and non-stop self-improvement. And we were infinitely excited when we launched our sketchy MVP on ProductHunt. The MVP was made of Zoom, Calendly, and Google Forms. We got from ~0 to $600 MRR straight from that launch. We were onto something.
+
+The company was co-founded by me and Dima Syrotkin. Dima was an experienced founder at another startup and joined me as a 5 hours/week co-founder/advisor. He was helping me with strategy, marketing and just putting in order my lateral thinking. I was in it full-time as a technical founder but still was responsible for calling the shots. Soon we got 2 angel investors on board, who got excited by our early traction, scalability of ideas, and our cool team combo of creativity & logical strategic thinking. I still think we could have been a stellar team with Dima if we worked on a full-time basis.
+Zombie land
+
+August 2020. Our product basically randomly matched 2 founders in a 1–1 video call that lasts 1-hour. They did a video call on our platform and during the meeting, they would go through a specific coaching agenda we have put in the sidebar. Well, or so we hoped.
+Press enter or click to view image in full size
+Heavy coaching agenda that we were enforcing in GrowthClub
+
+In fact, hardly anybody was following that coaching structure. Our call recordings showed that they were much more free-flowing with the conversations. We thought “they just don’t get it, let’s try harder”. We thought we had tried everything from simplifying the agenda to 1 question only and even tried forcing them to coach through ticking timers and popping the agenda right in their face. Nothing really worked. But we didn’t want to really admit it fully and at the same time didn’t want to do bolder moves, like dropping everyone and recruiting only founders who truly needed coaching. Founders were requesting instead better matches so GrowthClub was slowly (and painfully) morphing into a sort-of paid version of LunchClub.ai. Everybody was losing motivation and we entered the swampy lands of a zombie startup.
+Fake traction
+
+Oct 2020. I left Finland and started traveling around the world. The business was fully online and I was dying to see the world. At that time we noticed it is really hard to grow MRR beyond ~1K. At that point, we started to run out of matches, as the idea was to connect you every week with a new startup founder and we simply were not able to acquire founders fast enough. So we decided to launch on AppSumo for a crazy $50 / lifetime (compare that to the $50 / month we were charging before). Initially, that went great — we hit 4K of revenue in the month of Dec 2021, and running out of matches was not a problem either anymore. But the AppSumo revenue quickly dropped to ~0. Also, several monthly users left because of unfair pricing (we forbid existing customers from getting a lifetime offer) and a decline in the quality of founders on the platform.
+The fatal pinch
+
+June 2021. It became clear that nobody gave a shit about coaching and all that founders wanted was to talk to other cool founders that matched their interests. I still didn’t fully understand at that time what was the need they were addressing (later I learned it was mostly loneliness). But GrowthClub had very varying founders: experience, verticals, etc. People were leaving as often their matches didn’t match their expectations.
+
+We also had only 5 months of runway left in our bank account. But worse, my motivation was very low and I was in denial of it. We felt we had to do something but the situation didn’t feel so desperate to me. I have reached such a low level of motivation, that I stopped caring.
+
+What I didn’t realize was that we were actually in the fatal pinch. I swear I read The Fatal Pinch essay from Paul Graham earlier that year, and totally dismissed that it applies 100% to us. Now looking at this essay I am horrified by my denial.
+
+With such denial and loss of care, I didn’t act decisive enough. I mean we did something, we fired our only employee (to Elena, I am so sorry it came as a surprise), and stopped subscription for a few tools. However, the root cause of our fatal pinch wasn’t addressed well — our product was not performing. Something had to be changed drastically but I only had the guts for a small-scale test for a relatively small iteration of the product.
+
+Therefore in parallel with running GrowthClub, we launched another product — LaunchClub. It was called LaunchClub — 1–1 matching for SaaS founders, where we either send you a match that matches the criteria you set (MRR, experience, vertical) or none at all. Not much different from the GrowthClub product. That LaunchClub product didn’t catch on. I finally started to get a feeling we are in the fatal pinch, but it was not the runway that finally killed it…
+The burnout
+
+July 2021. I got COVID (later I learned I got at the same time 2 more harsh tropical diseases), I found myself in bed and couldn’t even cook a meal. It took me a few weeks more to realize that I actually have a burn-out and the diseases just helped trigger it. Being unable to even think about work, there was only 1 option left. I decided to pull the plug and shut-down GrowthClub.
+
+Later I was able to sell our company’s assets for a humble sum of money.
+Why GrowthClub has died?
+Hesitation was the main mistake
+
+I am tempted to indulge here in external factors explanations, and go on a rant about no market need, money shortages, COVID, the bad spirits, etc. But I won’t. I believe the root cause is always the founders themselves. You make the calls. If there is no market need, well then it’s your job to find it out and pivot in time or shut it down. And in our case I can’t even use a no-market-need defense — it was midsts of a lonely COVID outbreak when we launched and this helped us a lot with recruiting early adopters.
+
+I must admit that the main reason GrowthClub died was my hesitation. It was not that I was making wrong decisions. It was that I didn’t make the necessary decisions when they needed to be taken, or the decisions I made were weak. I preferred the middle safe way, compromises, and small optimizations. E.g. in the product I was keeping it safe and optimizing for local-maximum, polishing features that nobody really cared about.
+
+How did that happen? we started so boldly, had a bold vision, we launched on ProductHunt when we had 0 lines of code written. Dima said it well “it’s the middle way between ‘works’ and ‘doesn’t’ that kills you by getting you stuck”. And I committed this “middle way”-sin early on with my pursuit of both travel and startup work — bad mistake as both are very exciting and energy-consuming and that drained me. Hesitation habit was introduced. Getting unclear feedback on that coaching agenda from the customers, I started to have doubts but I couldn’t fully commit to the initial vision (and e.g. start with a new user group) or pivot toward the needs of the users. The hesitation virus grew like a tumor. Hesitating, I lost that decision-making momentum and without a decisive leader, GrowthClub was already doomed about ~October 2020, 4 months in.
+Download the Medium app
+
+Was it a fixable error? Hell yes. I could have fully committed to our vision, and set clear and ambitious goals for both MRR and my motivation level, and once they are not met, I should have taken risky decisions to change the situation. Here are some decisions out of which I should have done at least one:
+
+    Stop everything for 2 weeks & go back to the whiteboard. Admit that there is a need to pivot and spend 2 weeks gathering data & brainstorming to make the right pivot move.
+    Start from scratch with a white-glove MVP. Dropping all customers who didn’t like coaching and start from 0 by coaching manually each of them to truly validate that there is the need for coaching
+    Freemium. Switch to the freemium model to fix the problem of constantly running out of matches and learn what makes customers switch to paid.
+    SaaS. Pivot to selling the GrowthClub’s 1–1 matching software to other communities that were at that time already reaching out to us to sell
+    Focus on mental support. Focus on curing loneliness and providing mental support to founders with professional psychologists, group therapy, etc.
+
+I don’t say that any of these decisions would automatically save GrowthClub. It could have died anyway, but looking backward I would better go for the Die of Fly approach. Instead, I was crawling like a cockroach under the constantly increasing weight of doom and demotivation. Until it squeezed me and pinched me to the bed.
+Other mistakes
+
+Let me open up about some other mistakes here. While I don’t believe these alone would kill GrowthClub, these were costly. And from these I have learned valuable lessons about what not to do next time:
+
+    Starting with no problem to solve. We had an idea — peer-to-peer coaching that we launched without even caring what real problems our target group (startup founders) have. We assumed that if we were using coaches, other founders want to, and they want cheaper ones. That approach is still infinitely better than taking half a year to research the problem and then losing momentum and motivation. But we definitely could have spent 2 months talking to some 50 founders and understanding the real problems that they are actually trying to solve. We would have a much sharper target audience as a result and a list of real problems they have. Then even if we launched GrowthClub in its original form (peer-to-peer coaching), I am sure we would realize much quicker that it is not working out, because we could map their behaviors to their actual problems. And e.g. pivot to offering mental support.
+    Distracting ourselves with the AppSumo launch. AppSumo looked like a quick cure to our problems of running out of people to match up and not growing. But in fact, I think it was just a big distraction for us, and trying to escape from our real problems. Growing MRR is hard, and we had problems growing it because there was a fundamental problem with the product. Instead of stopping and coming back to the whiteboard and maybe making a drastic change in the target audience or the project, we just thought more revenue would fix it. It didn’t. We got an even more diverse group of founders via AppSumo with much lower commitment and overall quality/experience. We got quite confused with varying feature requests and were constantly busy onboarding every single one of them. From AppSumo we earned 50% of all GrowthClub’s total revenue. But we paid the price of losing precious 6 months of time and motivation. With more users onboard, it became even harder to pivot and iterate.
+    Not worrying about the emotional runway. I heard that many startups die from cash flow problems. So I did a good job at worrying about our runway early on and did well. However, I totally overlooked another type of runway — the motivation runway. Yes, it is that 0–10 scale motivation question that YC and Startup School ask to check in each week. “Who needs that?” — we thought — “As a startup founder you need to have grit and persevere, blah blah”. While still, nobody measures motivation as a finite unit of the runway, in fact, it is very dangerous to be in a low-motivation (6/10 or below) state for prolonged periods of time (1 month + for me). It is dangerous as with the lost motivation you lose energy to make bold decisions that can launch you out of that swamp. You get stuck. Had we treated our emotional runway with the same respect as monetary, it would burn our asses enough to make drastic changes and bold moves much sooner.
+
+What was good
+
+With all these fatal errors, there were still a bunch of good calls that I would want to repeat in my next startup.
+
+Perseverance in the early stages
+
+Perseverance is not the same as being a cockroach but there is a fine line. I think sometimes you need to try twice, not once. Before launching the company in June 2020, we already discussed the idea over a meal in October 2019. But I was working on another startup idea at that time. Dima made a bold move and launched it the same weekend under the name HumanCoachHuman, a peer coaching service that he offered for literally anyone and charged $30 right in the registration form. 0 signed up.
+
+I didn’t give up. I strongly believed in the idea and thought that this is not proof that the idea doesn’t work. I believed we needed to better understand the value proposition, the mechanics of the product, and the correct target audience.
+
+So I offered it for free to my friends and we would meet weekly to coach each other so we can grow personally and in our careers. That went well and gave me insight that smart and driven people can help each other a whole lot if we frame their conversation the right way. When my other project stopped, with that rate of learning and excitement I committed to GrowthClub full-time.
+
+Some bold moves
+
+Even though I was hesitating a whole lot (and still do now but getting better), there were moments when we did crazy shit, and that paid off. Startups is a 10x game, as investors want their money 10x+ so losing 1x on a dead startup is totally fine. So startup founders have to be bold — bold with their vision, bold with decisions, etc.
+
+Of the bold moves, I am most proud of our initial vision, our timing, and our launches. We had a bold vision of 10x cheaper coaching that not many people agreed with or saw viable. We counter-intuitively launched during COVID when many startups were dying. We had 2 bold launches.
+
+In launch #1 we charged $30 the same week after the idea was born. In launch #2 when we charged people $50 / month on ProductHunt for a product made of Google Calendar, Typeform & Zoom while having a perfectly capable programmer (me). At that time, the majority of founders I spoke with tried talking me out of the ProductHunt launch idea, saying that we should only launch if we had a “polished product”. Each such bold move boosted our confidence, and motivation and those two launches gave us real early adopters and initial MRR.
+
+The strategy of “persevere but do bold moves”’ could have been just the ideal recipe for GrowthClub but somehow later I got off track.
+
+Teaming-up
+
+In January 2021 my previous idea failed during a co-founder (not Dima) break up with whom we worked for ~6 months. It was a very painful experience, and any sane person would probably not want to team up with anybody for a long time. Well, sanity was never my strong side.
+
+I remember I had 3 ideas lined up in front of me where I could put full-time commitment. And I chose GrowthClub because Dima said he would team up with me if I choose this idea. Even though a recent memory of a painful break-up still haunted me, my gut was telling me I needed to team up with someone. So I decided to work with Dima on GrowthClub, and it was the right call. Dima’s superior experience running startups and his bold and straightforward thinking and ability to get shit done perfectly balanced my lateral thinking craziness. I am not even sure I would be able to execute crazy ideas like the ProductHunt launch without his moral and practical support.
+
+Value created
+
+I still remember that my goal for GrowthClub was to earn a humble $1000 before it dies or loses traction. In retrospect GrowthClub:
+
+    Made revenue of $23K
+    Created value of $100K+ for its members via partnerships, co-founders team-up, advice that saved $$$$ of marketing budgets, and introductions
+    GrowthClub had an exit and now the community is being revived by another CEO to generate much more value for founders
+    Gave me a network. I met hundreds of founders, made a few good friends with whom I still keep in touch
+
+Not a bad outcome of my initial $1000 goal.
+What’s next?
+
+GrowthClub is now in the good hands of Bill Cheng to whom we sold most of the assets. The fact that I was a founder failed and burned out doesn’t mean that the idea doesn’t have potential. I still believe it does and I am excited to see where Bill takes it.
+
+Admitting my failure in GrowthClub was painful. In the midst of burnout, it was very hard to find any energy for doing anything startup-related. But I had a dream which even in the midst of this burnout made my hands itchy — disrupting education. I had a hard and mostly boring time in school and all the career-related stuff like software engineering I learned on my own in after-school clubs.
+
+So while exiting GrowthClub, I am set on founding a startup in the EdTech space and already testing out some ideas. But this time I won’t repeat the big mistake we made in GrowthClub while trying to reproduce the successes. This time I will err on the side of reckless moves. I will rather let the startup die because of making too bold moves rather than hesitation.
+
+Oh, and I am looking for a co-founder who is obsessed with changing Education, especially K12, so hit me up if you think you may be the one!

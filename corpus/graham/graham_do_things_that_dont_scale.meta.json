@@ -1,0 +1,10 @@
+{
+  "person_id": "paul_graham",
+  "name": "Paul Graham",
+  "source_url": "https://paulgraham.com/ds.html",
+  "date_published": "2013-07",
+  "content_type": "essay",
+  "word_count": 4418,
+  "decision_types_present": ["user_acquisition", "growth_strategy", "product"],
+  "notes": "Graham recounts the Collison brothers manually onboarding Stripe users, Airbnb founders going door-to-door, and his own Viaweb decision to manually build stores for merchants. Decision-narrative-rich."
+}

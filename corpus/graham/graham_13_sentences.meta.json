@@ -1,0 +1,10 @@
+{
+  "person_id": "paul_graham",
+  "name": "Paul Graham",
+  "source_url": "https://paulgraham.com/13sentences.html",
+  "date_published": "2009-02",
+  "content_type": "essay",
+  "word_count": 1352,
+  "decision_types_present": ["cofounder", "launch", "pivot", "spending"],
+  "notes": "13 most important decisions and principles for founders. More prescriptive than narrative but decision-focused."
+}

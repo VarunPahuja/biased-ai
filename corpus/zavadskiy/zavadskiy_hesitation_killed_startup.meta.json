@@ -1,0 +1,10 @@
+{
+  "person_id": "maxim_zavadskiy",
+  "name": "Maxim Zavadskiy",
+  "source_url": "https://medium.com/@maxim.zavadskiy/hesitation-killed-my-startup-fe31a3360b11",
+  "date_published": "2022-04-28",
+  "content_type": "blog_post",
+  "word_count": 3118,
+  "decision_types_present": ["shutdown", "pivot", "cofounder"],
+  "notes": "Post-mortem of GrowthClub, co-founded with Dima Syrotkin in Helsinki. Reached $600 MRR via ProductHunt then stalled due to pivot indecision. Moved to EdTech after shutdown."
+}

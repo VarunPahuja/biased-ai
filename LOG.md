@@ -32,6 +32,10 @@
 
 ## Stage 1 — Corpus collection
 
+[2026-07-11] | created corpus/README.md | complete | quality bar and meta schema defined
+[2026-07-11] | created corpus/meta_template.json | complete | copy-paste template for meta files
+[2026-07-11] | created eval/test_stage_1.py | complete | automated checks for file count, meta presence, word count, HTML detection
+
 ---
 
 ## Stage 2 — Extraction pipeline

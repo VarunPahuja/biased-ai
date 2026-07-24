@@ -1,0 +1,164 @@
+Why and how my first startup failed?
+The story of CSCult, the lone wolf and the incompetent bunch
+
+CSCult — The sweet, sweet logo
+Origins of the Cult
+
+CSCult was my first startup. Initially I was part of a college club and I was managing the Discord community, helping out new members in the server, organizing events. Despite all the good work I was putting in, I never felt I was actually contributing in bringing change in the “sheeple” atmosphere of my college students.
+Source: GIPHY
+
+Most were (and still are) like machines. Doing work for a club was only necessary for putting it in the resume. I tried implementing my intellectual ideologies in the club, but I was usually discouraged to do so. It’s what I call club politics. And it ain’t just me. Every close connection of mine, who has worked in a college chapter/club, complains about such politics.
+
+One more thing I forgot to mention. There is thing called the CodeChef College Chapters program. The company helps develop a college chapter in many colleges in India and supports the student body in achieving community goals. So one day, I received a call from my batch mate, Ritik Ratnawat, asking if I was interested in establishing CC’s college chapter in our university. I would be the President/Technical Lead if we were to succeed in our application.
+
+So we applied with a few batch mates of ours.
+
+Well, after the whole screening process, we could not qualify. It’s just our team weren’t 3 star coders, so the other team was selected from our campus, that had a 6 star coder with them.
+
+In the process of our application, we had to create a group of our university‘s students, who were interested in taking part in a hackathon, that we would host. We had created a group of 100+ members, most of them students from our same year (freshmen/sophomores). Anyways back to the story…
+
+The club I previously mentioned I was in, wasn’t REALLY doing something new for the students. It had the exact same event genres, community interactions that every other club had (although I would say it was the first club to have a Discord server).
+
+I wasn’t a good fit there.
+
+None of the team members had entrepreneurial spirit. And I wasn’t able to directly bring value to students’ lives in college. I could educate them about stuff in online events, but I didn’t have control over the club’s activities and the whole agenda.
+
+So I took a break from the club (after building the Discord server community and bot) and focused on the Whatsapp group we had created, which evolved into: CSCult.
+CSCult — Community, Think Tank, Club, Startup?
+
+I renamed the Whatsapp group to CSCult.
+
+Why CSCult though? Well all the group members were computer science students, and I wanted to develop a new culture in the college. So I shortened ‘culture’ to ‘cult’ (btw I knew what a cult was).
+
+I began sharing links to free online courses, events and notes on the group. In time, people started to ask me for the group link, so that their friends could join. This was the first spark of growth 🚀.
+
+I knew that people were loving the idea of CSCult, a group where CS students could share links and stuff. I had to do something about it.
+
+So I began team-building. The first team members of CSCult were the same team that applied with me for the CodeChef chapter: Ritik Ratnawat, Riya Chouhan, Ananya Lathi & Shijali Khare.
+
+I asked them to join me in this venture and perhaps do something new in college, that no one’s ever done. So we began our work. I assigned work to everyone, including myself and we started building our little community. Keeping the group active, posting content on Instagram and growing our community.
+First Official Logo — Hexagon, the best shape
+
+I just noticed that I am straying away from the subject of the blog 😅. You can know more about our origins and history here: CSCult Brochure
+CSCult’s moonshot
+
+If you gave some time to read our brochure, you can see that we pivoted a lot. And that was necessary for an early-stage startup. Experimenting with new ideas teaches you whether those ideas work or not.
+
+    You can always pivot in the early-stage of a startup, in what’s called the ‘ideation phase’
+
+With all these pivots, I changed my team a lot; whenever I felt that a new idea required better team members, or that CSCult required new members, as we were expanding our catalog of ideas.
+
+Our moonshots were the <Divs Programme/> and DSAWeekly. It’s all in the brochure if you care to read.
+
+    Never had anyone done anything in my university before, what I was able to do with only a few people, no funding and the absence of structure in the organization.
+
+All clubs had levels of hierarchy 💩: Council, Core and Executives. On average, a club had 15–20 team members.
+
+We were just 4–5 Prime Members and a few collaborators. For example, I did DSAWeekly with my batchmates Anishv, Udit and Manan. Just four guys helping out juniors and fellow colleagues in learning data structures and algorithms by being involved in a structured, well-planned and interactive programme.
+
+I was never their superior, nor were they mine. We were doing it for the sake of doing something new.
+
+We were changing the education game on-campus.
+
+We were SpaceX in a NASA-monopolized like college chapter/club-dominated university.
+We were the ones doing the best stuff.
+We were the ones who the students of our university really appreciated.
+And we kept channels of open-communication. No hiding from the community.
+
+In fact, our best ideology was that we used to ask the community what they wanted, instead of just “pushing down events… more events down people’s throat”.
+Shoving it down… deep down (that’s what she said!)
+
+Even with all the success and validation from our community, there were things rooting inside the venture, that would bring CSCult to the “brink of collapse”.
+Hints of the Collapse
+
+Since this was my first time building a startup, I knew nothing about the first-hand experience of challenges that a startup faces. I had never built products before, never managed dozens of people directly, never lead people to the greatest heights.
+
+I did the best I could (ask any ex-CSCult team member). I also really appreciate everything my team did for the venture. But I knew there were things hindering growth and the success of CSCult as a startup.
+
+I got a few hints before it all came crashing down. I really wish I could interpret the hints and know what’s coming. But before you realize what’s going wrong, the sky falls down on you.
+1) I was at the wrong place at the right time with the right ideas
+Yeah, we were.
+
+Let me reconstruct it as a Mad-Lib phrase.
+
+I was in a place where 95% students are machines at a time when people were used to conventional ideas of education with the some of the best ideas that anybody had witnessed.
+
+I was working so hard (70–80 hours a week), building a team, products, operations and audience, that I never figured out that I was “selling” to the wrong audience.
+
+I had built a community comparatively newer and better than conventional communities of college clubs. But what I didn’t realize was that the community itself wasn’t so excited about our activities. Put it like this:
+
+    We were teaching them how and where to dig up gold ⛏, but they were too lazy to strike their first gold mine.
+
+Out of our 1000 community members, only 10% were willing to spend their time on our activities. And these 10% are doing great things in college, as well as outside of college. That’s not a lie!
+Become a Medium member
+
+A few days ago, before I started writing this blog, a friend of mine, who also happens to be my junior, told me about an exchange he had with someone about the same hint that I mentioned above. Right idea, wrong place and time. Here’s some comments from him:
+
+    In our college, it’s expected of the clubs/chapters to organize events and invite collaborators on things. But I personally felt that CSCult was more than just a club/community. We really felt that we had a ‘virtual social life’ in the community and we could really engage in conversations, which we wouldn’t really do in the college clubs.
+
+    The concept of CSCult was really new, albeit foreign to the students in our university. Plus the students weren’t really excited about learning about new technologies or about things that would really shape the future of humanity. They would be more interested in “cliche things” like studying computer science ONLY for jobs.
+
+    Also, 90% of the students in the university would not know what Discord was, or how to use it. That was a major barrier in the growth of CSCult. Saud expected a lot from the students, and obviously that was a mistake on his part. He had created a good thing for very few intellectuals on the campus, but tried to excite dull-minded people, who didn’t give much thought to better things in life.
+
+Thanks a lot, unnamed friend, for telling me about the exchange you had. I also agree with a lot of things you mentioned. The Discord-problem, great idea for the wrong audience, expecting machines to become humans…
+2) Never hire your friends
+Turns out… it’s a really bad idea!
+
+Initially when you are starting up a venture, you need people that are close to you and who you can trust. Plus, people who would work with you without getting paid or being incentivized.
+
+In my case, the incentive wasn’t money or stake in the soon-to-be-startup. People usually joined me for either learning about how business is conducted or because they wanted to add experiences in their resume.
+
+I only had a few people joining me because they really wanted to add value to our community’s lives. So that we could really help them in their career development in college.
+
+The worst mistake I could have done for my venture was to hire my friends. Now if you are someone who was part of the team once, don’t take it the wrong way. I am not blaming you for the failure of CSCult. It was just one of the things that I just did not think would bring on a collapse.
+
+    Hiring your friends is as big a mistake as nepotism.
+
+You bring in someone who has an emotional connection with you, outside the venture. Although I never had close friends in the venture, but mostly were my batchmates. Ananya and Purna were in the team for a long time. We did good business as well.
+
+I guess what was lacking in them was accountability and passion.
+
+Isn’t “passion” something that successful entrepreneurs always mention, when asked what makes a successful entrepreneur. If you are not passionate about what you do, then don’t do it. A startup isn’t something you exit in a year or two. You do it for the long term. Or you don’t do it at all.
+
+None of the leadership was willing to take charge of things, unless asked to do. They wanted experience. They got it. That’s it!
+3) Single founder ventures are already dead!
+
+I never had a co-founder at CSCult.
+
+Ritik was going to be the co-founder, but he had to leave the team because of an emergency. He really was passionate about our venture, as was I. If CSCult had co-founders, there could be proper division of labor and no overhead work.
+
+Since I was the “lone wolf”, I had to do everything. I mean I am glad to say that I have done it all. Product development, business development, marketing, branding, podcasts, graphic designing, video editing, content creation, finances, human resources, the works.
+Joey can relate.
+
+Since I was so invested in making sure everything worked the way it was supposed to be, I couldn’t focus all my attention on a few things.
+
+Also if you have co-founders, you can cheer each other up. It’s very hard to build a startup. It can take a toll on your mental health, which it did on me. I did alright during the dark days (all praise is to God), but generally people can’t bear doing all of it alone.
+The Why and The How
+
+Why and how did CSCult fail? There were many reasons to be honest.
+
+    Lack of passion from the overall team
+    Bad management (that’s on me)
+    Failure to scale out of our university’s audience
+    Trouble with some dipshits (students and professors included)
+
+There was a point, when I knew that I couldn’t make it work, despite all the hardwork and brainstorming. It wasn’t meant to be. Plus I knew that I needed to put an end to it and move on with my entrepreneurial life. I considered that the failure of CSCult was crucial to my entrepreneur spirit.
+
+It was not easy to announce that I was putting an end to CSCult: the venture, the team, the products and the activities. But I built up the courage to announce. And I never looked back…
+I had. Really.
+Lessons I Learnt as an Entrepreneur
+
+I want to conclude this blog with a short list summary of what I learnt, after the failure of CSCult, as an entrepreneur.
+
+    Keep learning from your mistakes.
+    Treat your learning journey like a feedback loop.
+    Don’t think that by failing, you have failed for life. Verily after hardship comes ease.
+    Never hire your friends. Hire the best people for the job. Hire people who are passionate about the venture.
+    Always have a co-founder or co-founders. Division of labor is efficient.
+    It is more difficult to run a community startup, than it is to run a generic “startup”.
+    Make sure that you set milestones for the future of your startup and figure out the mission and vision of your startup.
+    Learn about human behavior. You must be able to know if a team member is lying or not working or is just going in the different direction.
+    Give a chance to inexperienced people. They may have better ideas than experienced people.
+
+Here’s to all entrepreneurs out there:
+💪Keep learning, building and working hard! 🚀

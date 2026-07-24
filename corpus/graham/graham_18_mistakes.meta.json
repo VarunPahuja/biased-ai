@@ -1,0 +1,10 @@
+{
+  "person_id": "paul_graham",
+  "name": "Paul Graham",
+  "source_url": "https://paulgraham.com/startupmistakes.html",
+  "date_published": "2006-10",
+  "content_type": "essay",
+  "word_count": 5667,
+  "decision_types_present": ["cofounder", "hiring", "fundraising", "location", "pivot"],
+  "notes": "Distills patterns from YC companies about decisions that kill startups. Draws on his own investing decisions."
+}

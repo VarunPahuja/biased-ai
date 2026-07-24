@@ -1,0 +1,10 @@
+{
+  "person_id": "",
+  "name": "",
+  "source_url": "",
+  "date_published": "",
+  "content_type": "essay | blog_post | interview | book_excerpt",
+  "word_count": 0,
+  "decision_types_present": ["funding", "cofounder", "pivot", "quit", "hiring"],
+  "notes": ""
+}
