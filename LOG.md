@@ -91,6 +91,12 @@
 
 ## Stage 4 — Triple retrieval node
 
+[2026-07-24] | wrote graph/state.py | complete | PipelineState TypedDict schema for all LangGraph nodes
+[2026-07-24] | wrote graph/nodes/triple_retrieval.py | complete | three parallel strategies via ThreadPoolExecutor, Option 3 pre-fetch architecture
+[2026-07-24] | wrote eval/test_stage_4.py | complete | 10 tests
+[2026-07-24] | fixed merge strategy to round-robin interleave | complete | concatenate-then-cap was exhausting cap before forced_disagreement contributed; ADR-13
+[2026-07-24] | eval/test_stage_4.py passing | complete | 10/10 tests passed including forced_disagreement guaranteed representation
+
 ---
 
 ## Stage 5 — Transferability scoring node
@@ -133,6 +139,7 @@ ADR-9 | 2026-07-24 | Added four universal transferability dimensions: time_press
 ADR-10 | 2026-07-24 | Extraction performed natively by Claude Code rather than via LLM API calls | Claude-class extraction quality significantly higher than Gemini Flash for nuanced reasoning and hindsight fields; extraction is one-time offline cost; scripts retained for documentation and future re-extraction if corpus expands | Rejected: Gemini Flash API extraction (lower quality on subtle fields), manual extraction (not scalable)
 ADR-11 | 2026-07-24 | Capped contradiction-generation belief pairs to MAX_PAIRS_PER_PERSON_PAIR=3 per person-pair, selecting each of person1's beliefs against person2's longest matching belief, instead of comparing all cross-person pairs | Full O(n^2) pairwise comparison across the 8 profiles produced 1792 cross-person pairs (~30 min runtime at 1 Gemini call/sec, free-tier rate-limit risk); a per-person-pair cap guarantees every one of the 28 person-pairs is still evaluated, keeping runtime under 2 minutes | Rejected: flat global cap of 50 pairs (risked randomly dropping required pairs like Graham-vs-Levels on VC funding), no cap (correct but too slow and rate-limit risky)
 ADR-12 | 2026-07-24 | Switched contradiction generation from Gemini to Groq | Gemini 2.5 Flash free tier is 20 calls/day, exhausted after 22 calls — cannot run 84 pairs; Groq free tier has no comparable daily ceiling; llama-3.1-8b-instant quality is sufficient for the simple binary contradiction prompt | Gemini remains primary for all runtime generation in Stages 5-6; Groq handles only this one-time offline step | Rejected: reducing pairs further (weakens graph), waiting for quota reset (same wall next run)
+ADR-13 | 2026-07-24 | Round-robin interleave merge for triple retrieval results | Concatenate-then-cap merge allowed situation_similarity + belief_similarity to exhaust the 30-candidate cap before forced_disagreement contributed any results, defeating the guaranteed-disagreement guarantee; round-robin interleave ensures all three strategies contribute as long as each returns at least 1 result | Rejected: fixed slot allocation per strategy (brittle — wastes slots if a strategy returns fewer than its reserved share), concatenate-then-cap (proven to fail Test 8 in practice)
 
 ---
 
