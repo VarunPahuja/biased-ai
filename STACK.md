@@ -49,9 +49,9 @@
 | Service | Purpose | Free tier | Local dev tool | Prod tool | Status |
 |---|---|---|---|---|---|
 | Gemini API | LLM generation, extraction, scoring, embeddings | Yes | google-generativeai client | google-generativeai client | verified |
-| Groq API | Fallback LLM generation | Yes | groq client | groq client | configured |
-| ChromaDB | Vector storage and similarity search | Yes (self-hosted) | Local instance | Persistent volume | not started |
-| Neo4j | Graph DB — belief relationships, CONTRADICTS edges | Yes (AuraDB free tier) | Neo4j Desktop | AuraDB free tier | not started |
+| Groq API | Fallback LLM generation | Yes | groq client | groq client | verified |
+| ChromaDB | Vector storage and similarity search | Yes (self-hosted) | Local instance | Persistent volume | verified |
+| Neo4j | Graph DB — belief relationships, CONTRADICTS edges | Yes (AuraDB free tier) | Neo4j Desktop | AuraDB free tier | verified |
 | Vercel | Frontend hosting | Yes | — | Frontend deploy | not started |
 | Railway | Backend hosting (candidate) | Yes | — | Backend deploy (TBD) | not started |
 | Render | Backend hosting (candidate) | Yes | — | Backend deploy (TBD) | not started |
