@@ -107,6 +107,13 @@
 
 ## Stage 5 — Transferability scoring node
 
+[2026-07-27] | wrote graph/nodes/context_extraction.py | complete | extracts structured context from user message, sets clarification_needed if situation is vague
+[2026-07-27] | wrote graph/nodes/transferability.py | complete | batched Gemini scoring, retry logic for missing tuple_ids, graceful degradation to defaults
+[2026-07-27] | wrote graph/nodes/rerank_compress.py | complete | pure string construction, no LLM call, word-boundary truncation, low_confidence flag
+[2026-07-27] | wrote eval/test_stage_5.py | complete | 14 tests
+[2026-07-27] | fixed tuple_id matching — added retry for missing IDs | complete | ADR-15; retry calls Gemini only for missing candidates, not full rebatch
+[2026-07-27] | eval/test_stage_5.py passing | complete | 14/14 tests passed
+
 ---
 
 ## Stage 6 — Perspective Engine + full pipeline assembly
