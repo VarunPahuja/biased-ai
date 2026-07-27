@@ -99,6 +99,12 @@
 
 ---
 
+## Pre-Stage 5 changes
+
+[2026-07-24] | switched pipeline model to gemini-3.1-flash-lite | complete | 500 RPD free tier vs 20 RPD; confirmed working; ADR-14
+
+---
+
 ## Stage 5 — Transferability scoring node
 
 ---

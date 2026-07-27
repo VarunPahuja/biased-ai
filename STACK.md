@@ -64,6 +64,7 @@
 | Model | Provider | Used for | Fallback |
 |---|---|---|---|
 | gemini-1.5-flash | Google | Generation, extraction, scoring | groq fallback |
+| gemini-3.1-flash-lite | Google | pipeline runtime — all LangGraph nodes | gemini-2.5-flash (quality fallback) |
 | text-embedding-004 | Google | Embeddings | none |
 | llama-3.1-8b-instant | Groq | Fallback generation | none |
 

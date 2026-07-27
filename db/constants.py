@@ -32,3 +32,6 @@ DEFAULT_DOMAIN = "founder decisions"
 CONTRADICTION_CONFIDENCE_THRESHOLD = 0.6
 MAX_PAIRS_PER_PERSON_PAIR = 3
 GROQ_MODEL_CONTRADICTION = "llama-3.1-8b-instant"
+
+# Pipeline runtime (Stage 5+)
+GEMINI_MODEL_PIPELINE = "gemini-3.1-flash-lite"
