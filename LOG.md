@@ -139,6 +139,10 @@
 
 ## Stage 8 — React frontend
 
+[2026-07-28] | integrated debate-dial UI into ui/ | complete | Lovable project stripped, TanStack Start preserved, all Lovable references removed
+[2026-07-28] | advisor page rendering with mock data | complete | 4-column layout, knowledge graph, debate cards 2x2, conclusion panel, follow-up chat
+[2026-07-28] | API wiring pending | noted | backend confirmed running on 8000, wiring to be completed next session
+
 ---
 
 ## Stage 9 — Evaluation and faithfulness audit

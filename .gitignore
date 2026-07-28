@@ -17,6 +17,7 @@ ENV/
 
 # Environment variables
 .env
+ui/.env.local
 
 # Chroma data
 chroma/
@@ -32,6 +33,9 @@ extraction/extracted/*.json
 
 # Node
 node_modules/
+ui/.git/
+ui/.vinxi/
+ui/.output/
 
 # IDE
 .vscode/
