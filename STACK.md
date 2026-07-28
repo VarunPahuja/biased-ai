@@ -53,6 +53,7 @@
 | ChromaDB | Vector storage and similarity search | Yes (self-hosted) | Local instance | Persistent volume | verified |
 | Neo4j | Graph DB — belief relationships, CONTRADICTS edges | Yes (AuraDB free tier) | Neo4j Desktop | AuraDB free tier | verified |
 | LangGraph | Orchestration — nodes, conditional edges | — | local | — | verified |
+| FastAPI | Backend API | — | local uvicorn | Railway or Render | verified |
 | Vercel | Frontend hosting | Yes | — | Frontend deploy | not started |
 | Railway | Backend hosting (candidate) | Yes | — | Backend deploy (TBD) | not started |
 | Render | Backend hosting (candidate) | Yes | — | Backend deploy (TBD) | not started |
