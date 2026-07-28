@@ -118,6 +118,13 @@
 
 ## Stage 6 — Perspective Engine + full pipeline assembly
 
+[2026-07-28] | wrote graph/nodes/perspective_engine.py | complete | one batched Gemini call, retry on parse failure, logs to graph/logs/
+[2026-07-28] | wrote graph/nodes/clarification.py | complete | graceful fallback question on any failure, always sets clarification_needed=True
+[2026-07-28] | wrote graph/nodes/response_assembly.py | complete | pure assembly, no LLM call, attaches transferability objects by tuple_id
+[2026-07-28] | wrote graph/pipeline.py | complete | full LangGraph graph assembled, conditional edge routes low_confidence to clarification branch
+[2026-07-28] | wrote eval/test_stage_6.py | complete | 12 tests, full end-to-end pipeline
+[2026-07-28] | eval/test_stage_6.py passing | complete | 12/12 tests passed, clarification branch verified, one transient 503 caught and handled gracefully by Stage 5 fallback
+
 ---
 
 ## Stage 7 — FastAPI backend
