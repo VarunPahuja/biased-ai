@@ -38,10 +38,20 @@ export default function ChatPage() {
         body: JSON.stringify({ message: text, domain: "founder decisions" }),
       });
       const data = await response.json();
-      const replyText: string =
-        data.perspectives?.[0]?.stance ??
-        data.clarification_question ??
-        "Could not generate a response.";
+
+      let replyText: string;
+      if (data.error) {
+        replyText = `Error: ${data.error}`;
+      } else if (data.clarification_needed && data.clarification_question) {
+        replyText = data.clarification_question;
+      } else if (data.perspectives?.length > 0) {
+        const names = data.perspectives.map((p: any) => p.person_name).join(", ");
+        const topStance = data.perspectives[0]?.stance ?? "";
+        replyText = `${names} weigh in on this. ${topStance}`;
+      } else {
+        replyText = "Could not generate a response.";
+      }
+
       const reply: Msg = { role: "ai", text: replyText };
       setThreads((prev) =>
         prev.map((t) => (t.id === id ? { ...t, messages: [...t.messages, reply] } : t)),

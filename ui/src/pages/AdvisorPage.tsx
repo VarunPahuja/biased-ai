@@ -43,6 +43,7 @@ export default function AdvisorPage() {
   const [showConclusion, setShowConclusion] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [clarification, setClarification] = useState<string | null>(null);
   const [graphOpen, setGraphOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -51,6 +52,7 @@ export default function AdvisorPage() {
 
     setLoading(true);
     setError(null);
+    setClarification(null);
     setPipelineStep(0); // Retrieve
 
     try {
@@ -82,9 +84,10 @@ export default function AdvisorPage() {
       }
 
       if (data.clarification_needed && data.clarification_question) {
-        // TODO: wire to a dedicated clarification UI state instead of the
-        // perspectives view once the backend contract for it is settled.
-        setError(null);
+        setClarification(data.clarification_question);
+        setPeople([]);
+        setVisibleCards(0);
+        setShowConclusion(false);
         return;
       }
 
@@ -181,6 +184,12 @@ export default function AdvisorPage() {
               {people.length} founders
             </span>
           </div>
+
+          {clarification && (
+            <div className="mb-4 rounded-lg border border-amber-400/30 p-3 font-mono text-[12px] text-amber-400">
+              {clarification}
+            </div>
+          )}
 
           {rows.map((row, r) => (
             <div key={r}>

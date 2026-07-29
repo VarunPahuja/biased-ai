@@ -6,19 +6,31 @@ export default function FollowUpChat({ initialMessages }: { initialMessages: Cha
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [value, setValue] = useState("");
 
-  function send(e: FormEvent) {
+  async function send(e: FormEvent) {
     e.preventDefault();
     const text = value.trim();
     if (!text) return;
-    setMessages((m) => [
-      ...m,
-      { role: "user", text },
-      {
-        role: "ai",
-        text: "Based on this debate, weigh Levels and Kahl highest — their constraints match yours most closely.",
-      },
-    ]);
+    setMessages((m) => [...m, { role: "user", text }]);
     setValue("");
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, domain: "founder decisions" }),
+      });
+      const data = await response.json();
+      const replyText: string =
+        data.clarification_question ??
+        data.perspectives?.[0]?.stance ??
+        "Could not generate a response.";
+      setMessages((m) => [...m, { role: "ai", text: replyText }]);
+    } catch {
+      setMessages((m) => [
+        ...m,
+        { role: "ai", text: "Connection error. Is the backend running?" },
+      ]);
+    }
   }
 
   return (
