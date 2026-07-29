@@ -142,6 +142,11 @@
 [2026-07-28] | integrated debate-dial UI into ui/ | complete | Lovable project stripped, TanStack Start preserved, all Lovable references removed
 [2026-07-28] | advisor page rendering with mock data | complete | 4-column layout, knowledge graph, debate cards 2x2, conclusion panel, follow-up chat
 [2026-07-28] | API wiring pending | noted | backend confirmed running on 8000, wiring to be completed next session
+[2026-07-29] | wired AdvisorPage to real API | complete | perspectives mapping and error handling were already wired from prior session; added missing clarification state + amber banner UI for low_confidence responses
+[2026-07-29] | wired FollowUpChat to real API | complete | replaced hardcoded canned reply with a real POST /chat call
+[2026-07-29] | wired ChatPage to real API | complete | send handler already called /chat; reply text now names the responding founders and surfaces backend error field
+[2026-07-29] | Stage 8 API wiring — build and endpoint verification | partial | `npm run build` passes clean; curl against live /chat confirms request/response contract matches api/models.py exactly; vite dev serves /advisor and /chat with no runtime errors
+[2026-07-29] | manual browser click-through not performed | blocked | Neo4j (bolt://127.0.0.1:7687, http 7474) is not running locally — triple_retrieval returns zero candidates for every query, so low_confidence is always true and every query (including well-formed ones) routes to clarification. Perspective-card rendering path is wired and schema-correct but unverified against live data until Neo4j Desktop is started and reseeded.
 
 ---
 
