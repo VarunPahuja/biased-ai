@@ -17,14 +17,14 @@ export default function BeliefGraph({
   width = 240,
   height = 320,
   scale = 1,
-  highlighted = [],
+  activePeopleIds = [],
 }: {
   nodes: GraphNode[];
   edges: GraphEdge[];
   width?: number;
   height?: number;
   scale?: number;
-  highlighted?: string[];
+  activePeopleIds?: string[];
 }) {
   const simNodes = useMemo(() => nodes.map((n) => ({ ...n })), [nodes]);
   const simEdges = useMemo(() => edges.map((e) => ({ ...e })), [edges]);
@@ -60,7 +60,10 @@ export default function BeliefGraph({
     };
   }, [simNodes, simEdges, width, height, scale]);
 
-  const isDim = (id: string) => highlighted.length > 0 && !highlighted.includes(id);
+  const isActive = (n: GraphNode) =>
+    activePeopleIds.length === 0 ||
+    activePeopleIds.includes(n.id) ||
+    (n.person ? activePeopleIds.includes(n.person) : false);
   const pad = 26 * scale;
   const cx = (n: GraphNode) => Math.max(pad, Math.min(width - pad, n.x ?? width / 2));
   const cy = (n: GraphNode) => Math.max(pad, Math.min(height - pad, n.y ?? height / 2));
@@ -133,12 +136,13 @@ export default function BeliefGraph({
 
         {(simNodes as GraphNode[]).map((n) => {
           const r = (n.type === "person" ? 20 : 12) * scale;
-          const dim = isDim(n.id);
+          const active = isActive(n);
+          const nodeOpacity = active ? 1 : 0.25;
           return (
             <g
               key={n.id}
               transform={`translate(${cx(n)}, ${cy(n)})`}
-              opacity={dim ? 0.3 : 1}
+              opacity={nodeOpacity}
               onMouseEnter={() => setHover(n)}
               onMouseLeave={() => setHover(null)}
               onPointerDown={() => onPointerDown(n)}
@@ -147,8 +151,8 @@ export default function BeliefGraph({
               <circle
                 r={r}
                 fill={n.type === "person" ? "var(--node-person)" : n.color}
-                stroke={dim ? "transparent" : n.color}
-                strokeWidth={dim ? 0 : 1.5}
+                stroke={active ? n.color : "transparent"}
+                strokeWidth={active ? 1.5 : 0}
               />
               {n.type === "person" && (
                 <text

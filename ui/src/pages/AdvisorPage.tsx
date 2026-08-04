@@ -8,6 +8,7 @@ import PipelineIndicator from "@/components/PipelineIndicator";
 import ConclusionPanel from "@/components/ConclusionPanel";
 import FollowUpChat from "@/components/FollowUpChat";
 import { useTheme } from "@/hooks/use-theme";
+import type { Conclusion } from "@/components/ConclusionPanel";
 import type { Person } from "@/components/types";
 import {
   CONCLUSION,
@@ -15,7 +16,6 @@ import {
   GRAPH_EDGES,
   GRAPH_NODES,
   PERSPECTIVES,
-  RELEVANT_NODES,
   ROW_CONNECTOR,
 } from "@/data/mockData";
 
@@ -37,22 +37,34 @@ const getPersonColor = (personId: string): string => {
 export default function AdvisorPage() {
   const { dark, toggle } = useTheme();
   const [people, setPeople] = useState(PERSPECTIVES);
-  const [conclusion, setConclusion] = useState(CONCLUSION);
+  const [queryContext, setQueryContext] = useState<Record<string, any> | null>(null);
+  const [rawPerspectives, setRawPerspectives] = useState<any[]>([]);
   const [pipelineStep, setPipelineStep] = useState<-1 | 0 | 1 | 2>(-1);
   const [visibleCards, setVisibleCards] = useState(PERSPECTIVES.length);
   const [showConclusion, setShowConclusion] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [clarification, setClarification] = useState<string | null>(null);
+  const [originalQuestion, setOriginalQuestion] = useState<string>("");
+  const [sessionId] = useState<string>(() => crypto.randomUUID());
   const [graphOpen, setGraphOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const run = useCallback(async (question: string) => {
     if (!question.trim()) return;
 
+    // If we're waiting on a clarification answer, fold the original
+    // question and the user's follow-up into one enriched message so
+    // the stateless backend gets full context on the retry.
+    const isFollowUp = Boolean(clarification);
+    const enrichedMessage = isFollowUp
+      ? `${originalQuestion} — Additional context: ${question.trim()}`
+      : question.trim();
+
     setLoading(true);
     setError(null);
     setClarification(null);
+    setOriginalQuestion("");
     setPipelineStep(0); // Retrieve
 
     try {
@@ -60,12 +72,13 @@ export default function AdvisorPage() {
       const stepTimer1 = setTimeout(() => setPipelineStep(1), 1000);
       const stepTimer2 = setTimeout(() => setPipelineStep(2), 2000);
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/chat`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: question,
+          message: enrichedMessage,
           domain: "founder decisions",
+          session_id: sessionId,
         }),
       });
 
@@ -84,8 +97,11 @@ export default function AdvisorPage() {
       }
 
       if (data.clarification_needed && data.clarification_question) {
+        setOriginalQuestion(enrichedMessage);
         setClarification(data.clarification_question);
         setPeople([]);
+        setRawPerspectives([]);
+        setQueryContext(null);
         setVisibleCards(0);
         setShowConclusion(false);
         return;
@@ -106,31 +122,68 @@ export default function AdvisorPage() {
         }));
         setPeople(mapped);
         setVisibleCards(mapped.length);
+        setRawPerspectives(data.perspectives);
       }
 
-      if (data.query_context) {
-        setConclusion((prev) => ({
-          ...prev,
-          summary: `Based on your situation: ${data.query_context.situation}`,
-          confidence: Math.round(
-            (data.perspectives?.[0]?.transferability?.similarity_score ?? 0.75) * 100,
-          ),
-        }));
-      }
+      setQueryContext(data.query_context ?? null);
       setShowConclusion(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
       // Fall back to mock data so UI still shows something
       setPeople(PERSPECTIVES);
       setVisibleCards(PERSPECTIVES.length);
+      setRawPerspectives([]);
+      setQueryContext(null);
       setShowConclusion(true);
     } finally {
       setLoading(false);
       setPipelineStep(-1);
     }
-  }, []);
+  }, [clarification, originalQuestion, sessionId]);
 
-  const highlighted = loading && pipelineStep < 2 ? [] : RELEVANT_NODES;
+  const activePeopleIds = people.map((p) => p.id);
+
+  // Derived from the live API response when available; falls back to the
+  // static mock CONCLUSION content before any query has run or after a
+  // fetch error, so the panel never shows an empty/blank state.
+  const confidence =
+    rawPerspectives.length > 0
+      ? Math.round((rawPerspectives[0]?.transferability?.similarity_score ?? 0.75) * 100)
+      : 82;
+
+  const conclusionText = queryContext?.situation
+    ? `Based on your situation: ${queryContext.situation} Stakes assessed as ${
+        queryContext.stakes || "high"
+      } at ${queryContext.endeavor_stage || "early"} stage.`
+    : CONCLUSION.summary;
+
+  const transfers =
+    rawPerspectives.length > 0
+      ? rawPerspectives
+          .filter((p: any) => p.recommendation !== "low_relevance")
+          .flatMap((p: any) => {
+            const diffs = p.transferability?.differences || [];
+            return diffs.length > 0 ? [] : [`${p.person_name}'s experience applies directly`];
+          })
+          .filter(Boolean)
+          .slice(0, 3)
+      : CONCLUSION.transfers;
+
+  const doesntTransfer =
+    rawPerspectives.length > 0
+      ? rawPerspectives
+          .flatMap((p: any) => p.transferability?.differences || [])
+          .filter(Boolean)
+          .slice(0, 3)
+      : CONCLUSION.doesnt;
+
+  const conclusion: Conclusion = {
+    summary: conclusionText,
+    transfers,
+    doesnt: doesntTransfer,
+    confidence,
+  };
+
   const rows = [people.slice(0, 2), people.slice(2)].filter((r) => r.length > 0);
 
   return (
@@ -166,7 +219,7 @@ export default function AdvisorPage() {
                 edges={GRAPH_EDGES}
                 width={240}
                 height={340}
-                highlighted={highlighted}
+                activePeopleIds={activePeopleIds}
               />
             </div>
           </div>
@@ -244,7 +297,7 @@ export default function AdvisorPage() {
           width={100}
           height={100}
           scale={0.5}
-          highlighted={highlighted}
+          activePeopleIds={activePeopleIds}
         />
       </button>
 
@@ -276,7 +329,7 @@ export default function AdvisorPage() {
               edges={GRAPH_EDGES}
               width={320}
               height={420}
-              highlighted={highlighted}
+              activePeopleIds={activePeopleIds}
             />
           </div>
           <PipelineIndicator activeStep={pipelineStep} horizontal />

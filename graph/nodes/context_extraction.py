@@ -166,6 +166,26 @@ def context_extraction(state: PipelineState) -> dict:
         if validation_error:
             return {"error": f"context_extraction failed: {validation_error}"}
 
+    # Gate: each API call is stateless, so a user answering a clarification
+    # question has no memory of the prior turn on the backend. Without this
+    # gate, a message that Gemini still extracts as "not stated" (e.g. a short
+    # follow-up like "just the funding amount") re-triggers clarification
+    # forever. Any message with 8+ words or a number is treated as sufficient
+    # context and forced through rather than looping. See ADR-17.
+    word_count = len(user_message.split())
+    has_numbers = any(c.isdigit() for c in user_message)
+    has_sufficient_context = word_count >= 8 or has_numbers
+
+    if has_sufficient_context:
+        if not context.get("situation") or context.get("situation") == "not stated":
+            context["situation"] = user_message[:300]
+        context["domain"] = domain
+        return {
+            "extracted_context": context,
+            "clarification_needed": False,
+            "clarification_question": None,
+        }
+
     if context["situation"] == "not stated":
         return {
             "extracted_context": context,

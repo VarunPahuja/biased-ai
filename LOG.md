@@ -147,6 +147,13 @@
 [2026-07-29] | wired ChatPage to real API | complete | send handler already called /chat; reply text now names the responding founders and surfaces backend error field
 [2026-07-29] | Stage 8 API wiring — build and endpoint verification | partial | `npm run build` passes clean; curl against live /chat confirms request/response contract matches api/models.py exactly; vite dev serves /advisor and /chat with no runtime errors
 [2026-07-29] | manual browser click-through not performed | blocked | Neo4j (bolt://127.0.0.1:7687, http 7474) is not running locally — triple_retrieval returns zero candidates for every query, so low_confidence is always true and every query (including well-formed ones) routes to clarification. Perspective-card rendering path is wired and schema-correct but unverified against live data until Neo4j Desktop is started and reseeded.
+[2026-07-29] | fixed clarification loop — word count gate | complete | ADR-17; 8+ words or any number forces extraction
+[2026-07-29] | replaced hardcoded mock data with dynamic API data | complete | confidence, conclusion, transfers, knowledge graph highlighting
+[2026-07-29] | fixed clarification UI state with session context | complete | enriched message sent on clarification follow-up
+[2026-07-29] | created ui/vercel.json | complete | frontend deployment config
+[2026-07-29] | refreshed requirements.txt | complete | pinned deps for Render
+[2026-07-29] | verification note | open | eval/test_stage_6.py still 11/12 (perspectives empty) and live /chat still routes well-formed queries to clarification — root cause is unchanged from the 2026-07-29 blocker above (Neo4j unreachable, not the clarification gate). context_extraction's new gate confirmed working at its own layer via debug log inspection; rerank_compress.py independently forces low_confidence=True whenever scored_candidates is empty, which is what actually drives the clarification routing in pipeline.py while Neo4j is down.
+[2026-07-29] | noted graph/edges.py is an empty file | open | CLAUDE.md's Stage 6 file list describes it as holding "confidence threshold logic for the conditional edge," but that logic is inlined directly in graph/pipeline.py (line ~36); graph/edges.py has no content. Pre-existing, not introduced this session — flagged for cleanup, not fixed here since out of scope.
 
 ---
 

@@ -48,3 +48,5 @@ Thumbs.db
 # Logs
 *.log
 graph/logs/*.log
+graph/logs/
+db/logs/
